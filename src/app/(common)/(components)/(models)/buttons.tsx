@@ -5,7 +5,7 @@ import { BroomIcon } from "@/app/(common)/(components)/CommonCode/broomIcon";
 import { Button } from "@/app/(common)/(components)/(models)/button";
 import { cn } from "@/app/(common)/utils/utils";
 
-// These live in other files because Agent Discovery or the sidebar imports them there.
+// These live in other files.
 // Import them from this file.
 export { CreateActionButton } from "@/app/(common)/(components)/CreateActionButton";
 export { CancelActionButton } from "@/app/(common)/(components)/CancelActionButton";

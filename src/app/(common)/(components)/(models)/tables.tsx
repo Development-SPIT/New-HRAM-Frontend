@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import { SortDirection } from "@/shared/hooks/useSorting";
 import { cn } from "@/app/(common)/utils/utils";
 
-// These live in other files because Agent Discovery or the sidebar imports them there.
+// These live in other files.
 // Import them from this file.
 export {
   ReusableTable,

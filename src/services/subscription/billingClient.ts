@@ -7,9 +7,9 @@ import axios from "axios";
 const BILLING_API_URL = process.env.NEXT_PUBLIC_BILLING_API_URL ;
 
 /**
- * Billing still treats every caller as Norbik Asset: a sign-up from HRMS would
- * create an Asset customer. Keep this off until Billing can tell the two
- * products apart (same switch as BILLING_HRMS_ENABLED in the backend).
+ * Turn on only when the running Billing backend supports HRMS. An older Billing
+ * would register an HRMS sign-up as an Asset customer. Use the same value as
+ * BILLING_HRMS_ENABLED in the HRMS backend.
  */
 export const isBillingReadyForHrms = process.env.NEXT_PUBLIC_BILLING_HRMS_ENABLED === "true";
 

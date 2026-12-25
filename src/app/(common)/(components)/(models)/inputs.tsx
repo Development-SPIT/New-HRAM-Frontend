@@ -5,7 +5,7 @@ import { Label } from "@/app/(common)/(components)/(models)/label";
 import { Input } from "@/app/(common)/(components)/(models)/input";
 import { Code, Link, List, ListOrdered, Quote, Star } from "lucide-react";
 
-// These live in other files because Agent Discovery or the sidebar imports them there.
+// These live in other files.
 // Import them from this file.
 export { default as SearchInput } from "./SearchInput";
 

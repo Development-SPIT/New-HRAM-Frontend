@@ -9,7 +9,7 @@ import {
 } from "@/app/(common)/(components)/(models)/select";
 import { ChevronLeft, ChevronRight, ChevronsRight } from "lucide-react";
 
-// These live in other files because Agent Discovery or the sidebar imports them there.
+// These live in other files.
 // Import them from this file.
 export { default as SmartPagination } from "@/app/(common)/(components)/CommonCode/SmartPagination";
 
