@@ -67,6 +67,29 @@ export async function fetchSession(): Promise<SessionPayload | null> {
 }
 
 /**
+ * Loads the session when the app starts. "Too many requests" (429) says nothing
+ * about the session, so the call waits and tries again instead of treating the
+ * user as signed out. Public pages do not wait: they work without a session.
+ */
+export async function fetchInitialSession(
+  isPublicPage: boolean,
+): Promise<SessionPayload | null> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchSession();
+    } catch (error: any) {
+      if (error?.response?.status !== 429 || isPublicPage || attempt === 4) {
+        throw error;
+      }
+      const seconds = Number(error.response.headers?.["retry-after"]) || 5;
+      await new Promise((resolve) =>
+        setTimeout(resolve, Math.min(seconds, 60) * 1000),
+      );
+    }
+  }
+}
+
+/**
  * Re-reads the session from the server. Call this after anything that can
  * change the user's own role or permissions, so the change lands without a
  * re-login.

@@ -3,9 +3,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { fetchSession } from "@/app/(auth)/api/session";
+import { fetchInitialSession } from "@/app/(auth)/api/session";
 import { useAuthStore } from "@/app/(auth)/store/authStore";
 import { startSessionSync } from "@/lib/sessionSync";
+import { PUBLIC_ROUTES } from "@/constants/routes";
 // Installs X-API-KEY / withCredentials defaults and the session interceptors
 // for every route — auth pages are outside (modules)/layout.
 import "@/lib/axiosConfig";
@@ -40,7 +41,9 @@ export default function AuthProvider({
 
     const initializeAuth = async () => {
       try {
-        const session = await fetchSession();
+        const session = await fetchInitialSession(
+          PUBLIC_ROUTES.includes(window.location.pathname),
+        );
         if (cancelled) return;
 
         if (!session) {
