@@ -36,19 +36,19 @@
     "lucide-react": "^0.525.0",
     "motion": "^12.23.12",
     "next": "15.5.31",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.35",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "socket.io-client": "^4.8.3",
     "sonner": "^2.0.3",
     "tailwind-merge": "^3.3.1",
-    "tailwindcss": "^4.1.11",
-    "xlsx": "^0.18.5",
+    "tailwindcss": "~4.1.18",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4.1.12",
+    "@tailwindcss/postcss": "~4.1.18",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -56,5 +56,10 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }
