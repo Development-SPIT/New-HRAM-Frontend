@@ -1,0 +1,1087 @@
+@import "tailwindcss";
+
+/*
+ * Theme fix: in Tailwind v4 the `dark:` variant defaults to the OS/browser
+ * `prefers-color-scheme` media query. Our theme (User Profile > Settings >
+ * System / Dark / Light) is applied by toggling the `.dark` class on <html>
+ * (see ThemeProvider + the init script in app/layout.tsx), so every `dark:`
+ * utility must key off that class — otherwise badges, cards, etc. follow the
+ * browser theme while CSS-variable colours follow the user's choice.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-size: 14px;
+  --background-solid: hsl(var(--background));
+  /* ← add this */
+
+  /* Brand Colors */
+  --primary: #0068ff;
+  --primary-hover: #0056cc;
+  --accent: #00dafb;
+  --background-light: #ffffff;
+  --surface-card: #ffffff;
+  --border-divider: #dde3eb;
+  --input-border: #c1c9d4;
+  --text-primary: #1b243e;
+  --text-secondary: #667085;
+  --text-muted: #a0a9b8;
+  --sidebar-bg: #1b243e;
+  --sidebar-text-active: #ffffff;
+  --sidebar-text-inactive: #000000;
+  --success: #00c18e;
+  --error: #ff4d4f;
+  --warning: #ffc107;
+  --info: #04a2fb;
+  --hover-highlight: #e5f0ff;
+  --disabled-bg: #f3f4f6;
+
+  /* Mapped to Tailwind tokens */
+  --background: var(--background-light);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--text-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--background-light);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--disabled-bg);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-divider);
+  --border-input: var(--input-border);
+  --input: transparent;
+  --input-background: var(--surface-card);
+  --switch-background: var(--border-divider);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--error);
+  --radius: 0.625rem;
+  --sidebar: var(--sidebar-bg);
+  --sidebar-foreground: var(--sidebar-text-inactive);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--sidebar-text-active);
+  --sidebar-accent: var(--hover-highlight);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-divider);
+  --sidebar-ring: var(--primary);
+
+  /* Soft status surfaces used by inline styles (theme-aware) */
+  --soft-success-bg: #f0fdf4;
+  --soft-success-border: #bbf7d0;
+  --soft-success-text: #15803d;
+  --soft-warning-bg: #fffbeb;
+  --soft-warning-border: #fde68a;
+  --soft-warning-text: #b45309;
+}
+
+.dark {
+  /* Dark theme improvements with better contrast and readability */
+  --background: #1e293b;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: var(--primary);
+  --primary-foreground: #ffffff;
+  --primary-hover: #0056cc;
+  --secondary: #334155;
+  --secondary-foreground: #f1f5f9;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --accent-foreground: #f1f5f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #334155;
+  --border-input: #475569;
+  --input: #1e293b;
+  --input-background: #1e293b;
+  --switch-background: #475569;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+
+  /* Dark theme specific text colors for better readability */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --hover-highlight: #1e40af20;
+  --disabled-bg: #334155;
+
+  /* Sidebar dark theme */
+  --sidebar: #0f1419;
+  --sidebar-foreground: #94a3b8;
+  --sidebar-text-inactive: #94a3b8;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #1e40af20;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: var(--primary);
+
+  --soft-success-bg: rgba(20, 83, 45, 0.3);
+  --soft-success-border: #166534;
+  --soft-success-text: #4ade80;
+  --soft-warning-bg: rgba(120, 53, 15, 0.3);
+  --soft-warning-border: #92400e;
+  --soft-warning-text: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-text-inactive: var(--sidebar-text-inactive);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom brand color utilities */
+  --color-brand-primary: var(--primary);
+  --color-brand-primary-hover: var(--primary-hover);
+  --color-brand-accent: var(--accent);
+  --color-brand-success: var(--success);
+  --color-brand-error: var(--error);
+  --color-brand-warning: var(--warning);
+  --color-brand-info: var(--info);
+  --color-brand-hover: var(--hover-highlight);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Improved focus states for dark theme */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Better scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Dark theme scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    opacity: 0.3;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    opacity: 0.5;
+  }
+
+}
+
+/**
+ * Enhanced typography with better dark theme support
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      color: var(--muted-foreground);
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    /* Enhanced link styling for dark theme */
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    /* Better code styling for dark theme */
+    code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875em;
+      background: var(--muted);
+      color: var(--foreground);
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+
+    pre {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875em;
+      background: var(--muted);
+      color: var(--foreground);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Additional dark theme improvements */
+.dark {
+  color-scheme: dark;
+}
+
+/* Theme-aware text color utilities */
+.text-theme-primary {
+  color: var(--foreground);
+}
+
+.text-theme-secondary {
+  color: var(--muted-foreground);
+}
+
+.text-theme-muted {
+  color: var(--muted-foreground);
+}
+
+.text-theme-accent {
+  color: var(--primary);
+}
+
+.text-theme-success {
+  color: var(--brand-success);
+}
+
+.text-theme-error {
+  color: var(--brand-error);
+}
+
+.text-theme-warning {
+  color: var(--brand-warning);
+}
+
+.text-theme-info {
+  color: var(--brand-info);
+}
+
+/* Background color utilities for theme awareness */
+.bg-theme-card {
+  background-color: var(--card);
+}
+
+.bg-theme-muted {
+  background-color: var(--muted);
+}
+
+.bg-theme-accent {
+  background-color: var(--primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--secondary);
+}
+
+/* Border color utilities for theme awareness */
+.border-theme-default {
+  border-color: var(--border);
+}
+
+.border-theme-input {
+  border-color: var(--border-input);
+}
+
+.border-theme-accent {
+  border-color: var(--primary);
+}
+
+/* Logo theming utilities */
+.logo-theme-transition {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.dark .logo-dark-mode {
+  filter: brightness(1.1) contrast(1.05);
+}
+
+.light .logo-light-mode {
+  filter: brightness(1) contrast(1);
+}
+
+/* Enhanced selection colors for dark theme */
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.dark ::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Better form styling in dark theme */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark textarea,
+.dark select {
+  background-color: var(--input-background);
+  border-color: var(--border-input);
+  color: var(--foreground);
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="password"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="tel"]:focus,
+.dark input[type="url"]:focus,
+.dark input[type="search"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* The typing area inside a chip box (serial numbers, licence keys). The box
+   around it is the field, so the input must not draw a second one. */
+.dark input[type="text"].chip-input,
+.dark input[type="text"].chip-input:focus {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Dropdowns and the other form fields use the same border shade as text boxes
+   in dark theme. Focused, open and invalid fields keep their own colour. */
+.dark
+  :is(
+    [role="combobox"],
+    [data-slot="select-trigger"],
+    button[aria-haspopup="dialog"].justify-between,
+    input[data-slot="input"],
+    textarea[data-slot="textarea"]
+  ):not(:focus):not(:focus-visible):not([aria-invalid="true"]):not([data-state="open"]),
+.dark div:has(> input.chip-input):not(:focus-within) {
+  border-color: var(--border-input);
+}
+
+.dark .react-select__control:not(.react-select__control--is-focused) {
+  border-color: var(--border-input) !important;
+}
+
+[cmdk-select-trigger] svg {
+  display: none;
+}
+
+[cmdk-item][data-highlighted] {
+  background-color: hsl(var(--muted)) !important;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #paper,
+  #paper * {
+    visibility: visible;
+  }
+
+  #paper {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+[data-sonner-toast] [data-close-button] {
+  left: auto !important;
+  right: 0.75rem !important;
+}
+
+/* sonner keeps light-theme colours on the close button, which hides the X in dark mode */
+[data-sonner-toast] [data-close-button] {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border-color: var(--border) !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  background: var(--muted) !important;
+}
+
+
+/* ===================== */
+/* React Select Override */
+/* ===================== */
+
+.react-select__control {
+  border: 1px solid var(--border) !important;
+  background: var(--background) !important;
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+.react-select__control--is-focused {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 1px var(--primary) !important;
+}
+
+.react-select__control:hover {
+  border-color: var(--primary) !important;
+}
+
+/* OPTIONS */
+
+.react-select__option {
+  font-size: 12px;
+  color: var(--foreground);
+}
+
+.react-select__option--is-focused {
+  background-color: var(--primary-hover) !important;
+  color: white !important;
+}
+
+.react-select__option--is-selected {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+/* MULTI TAG */
+
+.react-select__multi-value {
+  background-color: var(--muted) !important;
+}
+
+.react-select__multi-value__label {
+  color: var(--foreground) !important;
+}
+
+
+tr {
+  --row-bg: transparent;
+}
+
+tr:hover {
+  --row-bg: color-mix(in srgb, var(--primary) 10%, var(--background) 90%);
+}
+
+/* Replace your sticky CSS at the bottom of globals.css with this */
+
+table tr td.sticky-cell {
+  background-color: #ffffff;
+}
+
+table tr:hover td.sticky-cell {
+  background-color: color-mix(in srgb, #0068ff 10%, #ffffff 90%);
+}
+
+table th.sticky-head {
+  background-color: #ffffff;
+}
+
+.dark table tr td.sticky-cell {
+  background-color: #1e293b;
+}
+
+.dark table tr:hover td.sticky-cell {
+  background-color: color-mix(in srgb, #0068ff 10%, #1e293b 90%);
+}
+
+.dark table th.sticky-head {
+  background-color: #1e293b;
+}
+
+
+nextjs-portal {
+  display: none;
+}
+
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+.__next-dev-overlay-backdrop,
+#__next-build-indicator {
+  display: none !important;
+}
+
+
+
+.text-main {
+  color: var(--text-primary);
+}
+
+.text-main-icons {
+  color: #ffffff;
+}
+
+/* Dark mode */
+.dark .text-main-icons {
+  color: #94a3b8;
+}
+
+.text-sub {
+  color: var(--text-secondary);
+}
+
+.text-dim {
+  color: var(--text-muted);
+}
+
+
+
+/* app/globals.css */
+
+/* ============================================
+   ASSET TABLE CUSTOM STYLES
+   ============================================ */
+
+@layer components {
+
+  /* Base table with column separators - FIX GAPS */
+  .asset-table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100%;
+  }
+
+  /* ⚠️ ONLY HEADER CHANGES - Rows stay the same */
+
+  /* ========== HEADER - FIX GAPS ========== */
+  /* Fix header background to remove gaps */
+  .asset-table thead {
+    background: var(--muted);
+  }
+
+  .asset-table thead th {
+
+    border-bottom: 2px solid var(--border) !important;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  /* Header vertical separators using pseudo-elements */
+  .asset-table thead th:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+
+  .asset-table thead th:last-child::after {
+    display: none;
+  }
+
+  .dark .asset-table thead th:not(:last-child)::after {
+    background: #475569 !important;
+    /* Visible in dark mode */
+  }
+
+  /* Hover effect - make lines bolder */
+  /* .asset-table tbody tr:hover td {
+    @apply border-r-gray-400 dark:border-r-gray-500;
+    transition: border-color 0.2s ease;
+  } */
+
+  /* Resizing state - blue lines */
+  .asset-table.resizing td,
+  .asset-table.resizing th {
+    border-right-color: #3b82f6 !important;
+    /* Direct CSS with !important */
+    transition: border-color 0.1s ease;
+  }
+
+  /* Dark mode resizing state */
+  .dark .asset-table.resizing td,
+  .dark .asset-table.resizing th {
+    border-right-color: #60a5fa !important;
+  }
+
+  /* Selected row highlighting */
+  /* .asset-table tbody tr.selected td {
+    @apply bg-blue-50 dark:bg-blue-900/20;
+  } */
+
+  /* Sticky header */
+  .asset-table thead th {
+    @apply sticky top-0 z-10 bg-gray-50 dark:bg-gray-800;
+  }
+
+  /* Resize handle container */
+  .resize-handle {
+    position: absolute;
+    right: -1px;
+    top: 0;
+    height: 100%;
+    width: 15px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .resize-handle:hover {
+    background-color: rgba(0, 104, 255, 0.08);
+  }
+
+  .dark .resize-handle:hover {
+    background-color: rgba(56, 189, 248, 0.12);
+  }
+
+  /* Resize handle visual divider line - visible in both light & dark mode */
+  .resize-handle::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    transform: translateX(-50%);
+    background-color: #cbd5e1;
+    transition: background-color 0.15s ease, width 0.15s ease, height 0.15s ease, top 0.15s ease;
+    pointer-events: none;
+  }
+
+  .dark .resize-handle::after {
+    background-color: #475569;
+  }
+
+  /* Resize handle hover / active / table resizing state */
+  .resize-handle:hover::after,
+  .resize-handle:active::after {
+    background-color: #0068ff;
+    width: 2px;
+    height: 100%;
+    top: 0;
+  }
+
+  .dark .resize-handle:hover::after,
+  .dark .resize-handle:active::after {
+    background-color: #38bdf8;
+  }
+
+  /* Resize indicator dots */
+  .resize-indicator {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 20px;
+    border-radius: 3px;
+    background-color: #0068ff;
+    color: #ffffff;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: bold;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 30;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark .resize-indicator {
+    background-color: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .resize-handle:hover .resize-indicator,
+  .resize-handle:active .resize-indicator {
+    opacity: 1;
+  }
+
+  /* Drop zone indicator for column drag */
+  .drop-zone {
+    @apply border-l-2 border-blue-500 bg-blue-50 dark:bg-blue-900/20;
+  }
+
+  /* Column drag ghost effect */
+  .dragging {
+    @apply opacity-50;
+  }
+
+  /* Row hover effect */
+  .asset-table tbody tr {
+    transition: background-color 0.15s ease;
+  }
+
+  .asset-table tbody tr:hover {
+    @apply bg-primary dark:bg-gray-800/50;
+  }
+
+  /* Alternating row colors */
+  /* .asset-table tbody tr:nth-child(even) {
+    @apply bg-gray-50/50 dark:bg-gray-800/30;
+  } */
+
+  /* .asset-table tbody tr:nth-child(even):hover {
+    @apply bg-gray-50 dark:bg-gray-800/50;
+  } */
+
+  /* Scrollbar styling */
+  /* The scrollbar strip is shaded like the header, with a divider, so it reads
+     as part of the table and row lines end on an edge instead of a blank gap.
+     scrollbar-width is set for Firefox only: Chrome ignores the rules below
+     when it is present. */
+  @supports (-moz-appearance: none) {
+    .table-scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+    }
+  }
+
+  .table-scroll-container::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  .table-scroll-container::-webkit-scrollbar-track,
+  .table-scroll-container::-webkit-scrollbar-corner {
+    background: var(--muted);
+  }
+
+  .table-scroll-container::-webkit-scrollbar-track:vertical {
+    border-left: 1px solid var(--border);
+  }
+
+  .table-scroll-container::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded;
+  }
+
+  .table-scroll-container::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+  }
+
+  /* Pending rows: every cell, the sticky Actions cell included, runs the same
+     background pulse. A row-level opacity pulse does not stay in step with it. */
+  @keyframes pulse-pending-bg {
+
+    0%,
+    100% {
+      background-color: #d6eeff;
+    }
+
+    50% {
+      background-color: #f2faff;
+    }
+  }
+
+  .table-scroll-container tr.animate-pulse {
+    animation: none;
+  }
+
+  .table-scroll-container tr.animate-pulse>td {
+    animation: pulse-pending-bg 2s ease-in-out infinite;
+  }
+
+  /* Dark-mode equivalents — same animation timing/easing, theme-correct colors */
+  @keyframes pulse-pending-bg-dark {
+
+    0%,
+    100% {
+      background-color: #1d4263;
+    }
+
+    50% {
+      background-color: #162b3f;
+    }
+  }
+
+  .dark .table-scroll-container tr.animate-pulse>td {
+    animation-name: pulse-pending-bg-dark;
+  }
+
+  /* Hover: one steady colour across the row. !important beats the Actions cell's
+     bg-background and the running pulse. Do not stop the animation here: it would
+     restart on mouse-out and rows would drift out of step. */
+  .table-scroll-container tr.animate-pulse:hover>td {
+    background-color: color-mix(in srgb, var(--primary) 10%, #e5f4ff) !important;
+  }
+
+  .dark .table-scroll-container tr.animate-pulse:hover>td {
+    background-color: color-mix(in srgb, var(--primary) 10%, #1e293b) !important;
+  }
+
+  .table-scroll-container tr.animate-pulse>td::after {
+    display: none;
+  }
+
+  /* Content overflow */
+  .asset-table td,
+  .asset-table th {
+    @apply overflow-hidden truncate whitespace-nowrap;
+  }
+
+  /* Smooth transitions */
+  .asset-table * {
+    transition: background-color 0.15s ease, border-color 0.2s ease;
+  }
+
+  /* Column resize cursor on hover */
+  .asset-table [style*="cursor: col-resize"]:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+  }
+}
+
+/* Dark mode utilities */
+/* Dark mode utilities */
+@layer utilities {
+  .dark .asset-table th:hover {
+    @apply border-gray-700;
+  }
+
+  /* .dark .asset-table tbody tr:hover td {
+    @apply border-gray-500;
+  } */
+}
+
+.asset-table th:hover {
+  @apply border-gray-200;
+}
+
+.bg-actions-tint-warning {
+  background-color: #FFF9E6;
+  /* pre-mixed: 10% warning (#ffc107) + 90% white */
+}
+
+.bg-actions-tint-success {
+  background-color: #E6F9F4;
+  /* pre-mixed: 10% success (#00c18e) + 90% white */
+}
+
+.dark .bg-actions-tint-warning {
+  background-color: #35383A;
+  /* pre-mixed: 10% warning + 90% dark background (#1e293b) */
+}
+
+.dark .bg-actions-tint-success {
+  background-color: #1B3843;
+  /* pre-mixed: 10% success + 90% dark background (#1e293b) */
+}
+
+.asset-table td:has(+ td.action-cell) {
+  border-right: 0 !important;
+}
+
+.asset-table td.action-cell {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+
+.asset-table td:has(+ td) {
+  border-right: 0 !important;
+}
+
+/* ------------------------------------------------------------------
+   Asset Depreciation list — Company Act (amber) / Income Tax Act (green)
+   column groups. Colours stay on hover (row hover deepens the tint
+   instead of replacing it), and are opaque (mixed with the theme
+   background) so sticky headers don't show rows scrolling beneath.
+   Unlayered on purpose: beats the table's bg-muted / hover utilities.
+   ------------------------------------------------------------------ */
+.dep-co-head,
+.dep-co-subhead,
+.dep-co-cell { --dep-tint: var(--warning); }
+.dep-it-head,
+.dep-it-subhead,
+.dep-it-cell { --dep-tint: var(--success); }
+
+/* light theme */
+.dep-co-head, .dep-co-head:hover { background-color: color-mix(in srgb, var(--dep-tint) 42%, var(--background)); }
+.dep-it-head, .dep-it-head:hover { background-color: color-mix(in srgb, var(--dep-tint) 46%, var(--background)); }
+.dep-co-subhead, .dep-co-subhead:hover { background-color: color-mix(in srgb, var(--dep-tint) 30%, var(--background)); }
+.dep-it-subhead, .dep-it-subhead:hover { background-color: color-mix(in srgb, var(--dep-tint) 34%, var(--background)); }
+.dep-co-cell { background-color: color-mix(in srgb, var(--dep-tint) 18%, var(--background)); }
+.dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 20%, var(--background)); }
+tr:hover > .dep-co-cell { background-color: color-mix(in srgb, var(--dep-tint) 30%, var(--background)); }
+tr:hover > .dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 32%, var(--background)); }
+.dep-co-head, .dep-co-subhead,
+.dep-it-head, .dep-it-subhead { color: var(--text-primary); }
+
+/* dark theme — lower mix so the tint reads as colour, not mud */
+.dark .dep-co-head, .dark .dep-co-head:hover { background-color: color-mix(in srgb, var(--dep-tint) 30%, var(--background)); }
+.dark .dep-it-head, .dark .dep-it-head:hover { background-color: color-mix(in srgb, var(--dep-tint) 28%, var(--background)); }
+.dark .dep-co-subhead, .dark .dep-co-subhead:hover { background-color: color-mix(in srgb, var(--dep-tint) 20%, var(--background)); }
+.dark .dep-it-subhead, .dark .dep-it-subhead:hover { background-color: color-mix(in srgb, var(--dep-tint) 18%, var(--background)); }
+.dark .dep-co-cell { background-color: color-mix(in srgb, var(--dep-tint) 10%, var(--background)); }
+.dark .dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 10%, var(--background)); }
+.dark tr:hover > .dep-co-cell { background-color: color-mix(in srgb, var(--dep-tint) 18%, var(--background)); }
+.dark tr:hover > .dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 17%, var(--background)); }
+
+/* Asset details section cards: the light header colours are inline styles,
+   so dark mode overrides them with tints of each section's accent. */
+.dark .section-card-header {
+  background: color-mix(in srgb, var(--section-accent) 12%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--section-accent) 25%, transparent) !important;
+}
+.dark .section-card-title {
+  color: color-mix(in srgb, var(--section-accent) 60%, white) !important;
+}
+.dark .section-card-badge {
+  background: color-mix(in srgb, var(--section-accent) 20%, transparent) !important;
+  color: color-mix(in srgb, var(--section-accent) 60%, white) !important;
+}
+
+/* Responsive rules below the desktop breakpoint. Nothing here applies at 1024px
+   and wider. Unlayered, so these win over utility classes without !important. */
+@media (max-width: 1023.98px) {
+  /* Popups: stay inside the viewport and scroll inside. */
+  [data-slot="dialog-content"]:not([data-slot="dialog-inline"] *),
+  [data-slot="alert-dialog-content"] {
+    min-width: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+  }
+  [data-slot="dialog-content"]:not([data-slot="dialog-inline"] *):is([class*="max-w-3xl"], [class*="max-w-4xl"], [class*="max-w-5xl"], [class*="max-w-6xl"], [class*="max-w-7xl"], [class*="max-w-[7"], [class*="max-w-[8"], [class*="max-w-[9"], [class*="max-w-[1"]) {
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  /* Touch targets. Table cells are left alone so row height does not change. */
+  button[data-slot="button"]:not(table *):not(.p-0) {
+    min-height: 36px;
+  }
+}

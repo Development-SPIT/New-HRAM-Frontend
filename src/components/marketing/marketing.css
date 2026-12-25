@@ -1,0 +1,240 @@
+/* ==================================================================
+   Norbik HRMS — public site header, used by the sign-in pages.
+   Everything is scoped under .na-* so the signed-in app is untouched.
+   ================================================================== */
+
+.na-header,
+.na-auth-shell {
+  --na-ink: #14203a;
+  --na-slate: #55607a;
+
+  --na-blue: #0068ff;
+  --na-blue-hover: #0057d6;
+  --na-blue-light: #5aa0ff;
+  --na-amber: #f5b53d;
+
+  --na-header-h: 72px;
+  --na-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ----------------------------- Buttons ---------------------------- */
+
+.na-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--na-font-body), ui-sans-serif, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s var(--na-ease);
+}
+.na-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--na-ease);
+}
+.na-btn:hover svg { transform: translateX(3px); }
+.na-btn:active { transform: translateY(1px); }
+.na-btn:focus-visible { outline: 2px solid var(--na-blue-light); outline-offset: 3px; }
+
+.na-btn--primary {
+  background: var(--na-blue);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px -12px rgba(0, 104, 255, 0.75);
+}
+.na-btn--primary:hover { background: var(--na-blue-hover); color: #fff; }
+
+.na-btn--ghost { color: var(--na-ink); background: transparent; }
+.na-btn--ghost:hover { background: rgba(20, 32, 58, 0.06); }
+.na-btn--ghost.is-active { background: rgba(0, 104, 255, 0.08); color: var(--na-blue); }
+
+.na-btn--outline { border-color: rgba(20, 32, 58, 0.2); color: var(--na-ink); background: transparent; }
+.na-btn--outline:hover { border-color: var(--na-ink); }
+
+/* ============================= HEADER ============================= */
+
+.na-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--na-header-h);
+  border-bottom: 1px solid transparent;
+  font-family: var(--na-font-body), ui-sans-serif, sans-serif;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.na-header--overlay { position: fixed; left: 0; right: 0; }
+.na-header-placeholder { height: 72px; }
+
+.na-header.is-dark { background: transparent; }
+.na-header.is-light {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(20, 32, 58, 0.08);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+.na-header.is-light.is-scrolled { box-shadow: 0 10px 30px -22px rgba(11, 20, 38, 0.45); }
+
+.na-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.na-header__brand {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 136px;
+  height: 38px;
+}
+.na-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  transition: opacity 0.35s ease;
+}
+.na-header.is-dark .na-logo--dark,
+.na-header.is-light .na-logo--light { opacity: 0; }
+
+.na-header__nav { display: flex; gap: 2px; }
+
+.na-navlink {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--na-slate);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.na-navlink::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--na-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--na-ease);
+}
+.na-navlink:hover { color: var(--na-ink); }
+.na-navlink:hover::after { transform: scaleX(0.35); }
+.na-navlink.is-active { color: var(--na-ink); }
+.na-navlink.is-active::after { transform: scaleX(1); }
+
+.na-header.is-dark .na-navlink { color: rgba(226, 233, 245, 0.75); }
+.na-header.is-dark .na-navlink:hover,
+.na-header.is-dark .na-navlink.is-active { color: #fff; }
+.na-header.is-dark .na-navlink::after { background: var(--na-amber); }
+.na-header.is-dark .na-btn--ghost { color: #fff; }
+.na-header.is-dark .na-btn--ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+.na-header__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+.na-header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  border-radius: 10px;
+  color: var(--na-ink);
+  background: transparent;
+}
+.na-header__toggle svg { width: 22px; height: 22px; }
+.na-header.is-dark .na-header__toggle { color: #fff; }
+
+.na-mobile {
+  position: absolute;
+  top: var(--na-header-h);
+  left: 0;
+  right: 0;
+  padding: 8px 20px 24px;
+  background: #fff;
+  border-bottom: 1px solid rgba(20, 32, 58, 0.08);
+  box-shadow: 0 30px 40px -30px rgba(11, 20, 38, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s var(--na-ease),
+    transform 0.25s var(--na-ease),
+    visibility 0s linear 0.25s;
+}
+.na-mobile.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.na-mobile__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(20, 32, 58, 0.07);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--na-ink);
+  text-decoration: none;
+}
+.na-mobile__link svg { width: 18px; height: 18px; color: var(--na-slate); }
+.na-mobile__link.is-active { color: var(--na-blue); }
+.na-mobile__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.na-mobile__actions .na-btn { height: 46px; }
+
+@media (max-width: 899px) {
+  .na-header__nav,
+  .na-header__actions { display: none; }
+  .na-header__toggle { display: inline-flex; }
+}
+@media (min-width: 900px) {
+  .na-mobile { display: none; }
+}
+
+/* Auth pages (sign-in / sign-up / pricing): header + existing page */
+.na-auth-body > .min-h-screen { min-height: calc(100dvh - 72px); }
+
+/* ======================== Reduced motion ========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .na-header * {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
