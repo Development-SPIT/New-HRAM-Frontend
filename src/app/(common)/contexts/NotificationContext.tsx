@@ -16,7 +16,7 @@
 
 "use client";
 
-import assetclient from "@/services/subscription/assetClient";
+import hrmsClient from "@/services/subscription/hrmsClient";
 import { isBillingReadyForHrms } from "@/services/subscription/billingClient";
 import { getTenantNotificationIdentity } from "@/services/subscription/restrictionApi";
 import { useAuthStore } from "@/app/(auth)/store/authStore";
@@ -44,10 +44,10 @@ const NotificationContext = createContext<NotificationContextType | null>(null);
 const BILLING_API_URL = process.env.NEXT_PUBLIC_BILLING_API_URL;
 
 // Live socket sign-in check. The socket is served by Billing, which cannot read
-// Asset's login cookies, so the signed-in user asks Asset for a short-lived
+// Asset's login cookies, so the signed-in user asks HRMS for a short-lived
 // ticket and shows it when connecting.
 //   ok          — ticket received
-//   denied      — Asset says the session is gone (do not reconnect)
+//   denied      — HRMS says the session is gone (do not reconnect)
 //   unavailable — not configured / network problem (connect the old way)
 type SocketTicketResult =
   | { status: "ok"; ticket: string }
@@ -56,7 +56,7 @@ type SocketTicketResult =
 
 const fetchSocketTicket = async (): Promise<SocketTicketResult> => {
   try {
-    const res = await assetclient.get("/auth/socket-ticket");
+    const res = await hrmsClient.get("/auth/socket-ticket");
     const ticket = res?.data?.ticket;
     return typeof ticket === "string" && ticket
       ? { status: "ok", ticket }
@@ -295,7 +295,7 @@ export const NotificationProvider = ({
     const seq = ++syncSeqRef.current;
 
     try {
-      const listRes = await assetclient.get(
+      const listRes = await hrmsClient.get(
         `/organizational-profile/in-app?recipient_id=${current.userId}`,
       );
 
@@ -376,7 +376,7 @@ export const NotificationProvider = ({
       !identityKey ||
       !current ||
       !BILLING_API_URL ||
-      // Billing would add HRMS users to the rooms of Asset users with the same id.
+      // Billing would add HRMS users to the rooms of HRMS users with the same id.
       !isBillingReadyForHrms ||
       !permissionStateReady
     ) return;
@@ -406,7 +406,7 @@ export const NotificationProvider = ({
 
     // The server closes a socket when its time limit is reached or the session
     // ends. socket.io does not retry a server-closed socket by itself, so retry
-    // here — but only while Asset still accepts the session, with a growing
+    // here — but only while HRMS still accepts the session, with a growing
     // pause so a refused socket can never spin.
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
     let serverCloses = 0;

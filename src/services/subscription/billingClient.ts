@@ -8,7 +8,7 @@ const BILLING_API_URL = process.env.NEXT_PUBLIC_BILLING_API_URL ;
 
 /**
  * Turn on only when the running Billing backend supports HRMS. An older Billing
- * would register an HRMS sign-up as an Asset customer. Use the same value as
+ * would register an HRMS sign-up as an HRMS customer. Use the same value as
  * BILLING_HRMS_ENABLED in the HRMS backend.
  */
 export const isBillingReadyForHrms = process.env.NEXT_PUBLIC_BILLING_HRMS_ENABLED === "true";

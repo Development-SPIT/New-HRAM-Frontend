@@ -668,7 +668,7 @@ nextjs-portal {
 @layer components {
 
   /* Base table with column separators - FIX GAPS */
-  .asset-table {
+  .hrms-table {
     border-collapse: collapse !important;
     border-spacing: 0 !important;
     width: 100%;
@@ -678,11 +678,11 @@ nextjs-portal {
 
   /* ========== HEADER - FIX GAPS ========== */
   /* Fix header background to remove gaps */
-  .asset-table thead {
+  .hrms-table thead {
     background: var(--muted);
   }
 
-  .asset-table thead th {
+  .hrms-table thead th {
 
     border-bottom: 2px solid var(--border) !important;
     position: sticky;
@@ -691,7 +691,7 @@ nextjs-portal {
   }
 
   /* Header vertical separators using pseudo-elements */
-  .asset-table thead th:not(:last-child)::after {
+  .hrms-table thead th:not(:last-child)::after {
     content: '';
     position: absolute;
     right: 0;
@@ -702,42 +702,42 @@ nextjs-portal {
     pointer-events: none;
   }
 
-  .asset-table thead th:last-child::after {
+  .hrms-table thead th:last-child::after {
     display: none;
   }
 
-  .dark .asset-table thead th:not(:last-child)::after {
+  .dark .hrms-table thead th:not(:last-child)::after {
     background: #475569 !important;
     /* Visible in dark mode */
   }
 
   /* Hover effect - make lines bolder */
-  /* .asset-table tbody tr:hover td {
+  /* .hrms-table tbody tr:hover td {
     @apply border-r-gray-400 dark:border-r-gray-500;
     transition: border-color 0.2s ease;
   } */
 
   /* Resizing state - blue lines */
-  .asset-table.resizing td,
-  .asset-table.resizing th {
+  .hrms-table.resizing td,
+  .hrms-table.resizing th {
     border-right-color: #3b82f6 !important;
     /* Direct CSS with !important */
     transition: border-color 0.1s ease;
   }
 
   /* Dark mode resizing state */
-  .dark .asset-table.resizing td,
-  .dark .asset-table.resizing th {
+  .dark .hrms-table.resizing td,
+  .dark .hrms-table.resizing th {
     border-right-color: #60a5fa !important;
   }
 
   /* Selected row highlighting */
-  /* .asset-table tbody tr.selected td {
+  /* .hrms-table tbody tr.selected td {
     @apply bg-blue-50 dark:bg-blue-900/20;
   } */
 
   /* Sticky header */
-  .asset-table thead th {
+  .hrms-table thead th {
     @apply sticky top-0 z-10 bg-gray-50 dark:bg-gray-800;
   }
 
@@ -844,20 +844,20 @@ nextjs-portal {
   }
 
   /* Row hover effect */
-  .asset-table tbody tr {
+  .hrms-table tbody tr {
     transition: background-color 0.15s ease;
   }
 
-  .asset-table tbody tr:hover {
+  .hrms-table tbody tr:hover {
     @apply bg-primary dark:bg-gray-800/50;
   }
 
   /* Alternating row colors */
-  /* .asset-table tbody tr:nth-child(even) {
+  /* .hrms-table tbody tr:nth-child(even) {
     @apply bg-gray-50/50 dark:bg-gray-800/30;
   } */
 
-  /* .asset-table tbody tr:nth-child(even):hover {
+  /* .hrms-table tbody tr:nth-child(even):hover {
     @apply bg-gray-50 dark:bg-gray-800/50;
   } */
 
@@ -949,18 +949,18 @@ nextjs-portal {
   }
 
   /* Content overflow */
-  .asset-table td,
-  .asset-table th {
+  .hrms-table td,
+  .hrms-table th {
     @apply overflow-hidden truncate whitespace-nowrap;
   }
 
   /* Smooth transitions */
-  .asset-table * {
+  .hrms-table * {
     transition: background-color 0.15s ease, border-color 0.2s ease;
   }
 
   /* Column resize cursor on hover */
-  .asset-table [style*="cursor: col-resize"]:hover {
+  .hrms-table [style*="cursor: col-resize"]:hover {
     background-color: rgba(59, 130, 246, 0.05);
   }
 }
@@ -968,16 +968,16 @@ nextjs-portal {
 /* Dark mode utilities */
 /* Dark mode utilities */
 @layer utilities {
-  .dark .asset-table th:hover {
+  .dark .hrms-table th:hover {
     @apply border-gray-700;
   }
 
-  /* .dark .asset-table tbody tr:hover td {
+  /* .dark .hrms-table tbody tr:hover td {
     @apply border-gray-500;
   } */
 }
 
-.asset-table th:hover {
+.hrms-table th:hover {
   @apply border-gray-200;
 }
 
@@ -1001,21 +1001,21 @@ nextjs-portal {
   /* pre-mixed: 10% success + 90% dark background (#1e293b) */
 }
 
-.asset-table td:has(+ td.action-cell) {
+.hrms-table td:has(+ td.action-cell) {
   border-right: 0 !important;
 }
 
-.asset-table td.action-cell {
+.hrms-table td.action-cell {
   border-left: 0 !important;
   border-right: 0 !important;
 }
 
-.asset-table td:has(+ td) {
+.hrms-table td:has(+ td) {
   border-right: 0 !important;
 }
 
 /* ------------------------------------------------------------------
-   Asset Depreciation list — Company Act (amber) / Income Tax Act (green)
+   HRMS Depreciation list — Company Act (amber) / Income Tax Act (green)
    column groups. Colours stay on hover (row hover deepens the tint
    instead of replacing it), and are opaque (mixed with the theme
    background) so sticky headers don't show rows scrolling beneath.
@@ -1050,7 +1050,7 @@ tr:hover > .dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 3
 .dark tr:hover > .dep-co-cell { background-color: color-mix(in srgb, var(--dep-tint) 18%, var(--background)); }
 .dark tr:hover > .dep-it-cell { background-color: color-mix(in srgb, var(--dep-tint) 17%, var(--background)); }
 
-/* Asset details section cards: the light header colours are inline styles,
+/* HRMS details section cards: the light header colours are inline styles,
    so dark mode overrides them with tints of each section's accent. */
 .dark .section-card-header {
   background: color-mix(in srgb, var(--section-accent) 12%, transparent) !important;

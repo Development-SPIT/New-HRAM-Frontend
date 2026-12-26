@@ -3,7 +3,7 @@ import axios from "axios";
 // Prefix for HRMS API calls, e.g. "/hrms-api" (proxied by next.config.ts).
 const HRMS_API_URL = (process.env.NEXT_PUBLIC_HRMS_API_URL || "").replace(/\/$/, "");
 
-const assetclient = axios.create({
+const hrmsClient = axios.create({
   // No baseURL on purpose: callers (e.g. AllAPIs.ts) already build the full
   // URL with NEXT_PUBLIC_HRMS_API_URL. The interceptor below adds the prefix
   // only for bare paths, so it is never applied twice.
@@ -14,7 +14,7 @@ const assetclient = axios.create({
 });
 
 // ── Request interceptor: add the API prefix exactly once ─────────────
-assetclient.interceptors.request.use((config) => {
+hrmsClient.interceptors.request.use((config) => {
   const url = config.url || "";
   const isAbsolute = /^https?:\/\//i.test(url);
   const hasPrefix =
@@ -27,4 +27,4 @@ assetclient.interceptors.request.use((config) => {
   return config;
 });
 
-export default assetclient
+export default hrmsClient

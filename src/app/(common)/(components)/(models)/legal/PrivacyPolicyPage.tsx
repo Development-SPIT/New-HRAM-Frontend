@@ -140,13 +140,13 @@ export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
 
                 <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center">
                   <Lock className="h-5 w-5 mr-2 text-purple-600 dark:text-purple-400" />
-                  2.3 Asset and Business Data
+                  2.3 HRMS and Business Data
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                  Through your use of our asset management features, we process:
+                  Through your use of our hrms management features, we process:
                 </p>
                 <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 ml-4">
-                  <li>Asset records and inventory data</li>
+                  <li>HRMS records and inventory data</li>
                   <li>Maintenance schedules and work orders</li>
                   <li>Vendor and supplier information</li>
                   <li>Location and facility data</li>
@@ -343,7 +343,7 @@ export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
                     analytics and service improvement
                   </li>
                   <li>
-                    <strong>Asset Data:</strong> Retained according to your data
+                    <strong>HRMS Data:</strong> Retained according to your data
                     retention settings and legal requirements
                   </li>
                   <li>

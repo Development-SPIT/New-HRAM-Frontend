@@ -117,12 +117,12 @@ export function TermsAndConditionsPage({
                 </h2>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                   Norbik HRMS provides cloud-based software
-                  solutions for asset tracking, inventory management,
+                  solutions for hrms tracking, inventory management,
                   maintenance scheduling, and related business operations. Our
                   Service includes:
                 </p>
                 <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 ml-4">
-                  <li>Asset tracking and inventory management tools</li>
+                  <li>HRMS tracking and inventory management tools</li>
                   <li>Maintenance scheduling and work order management</li>
                   <li>Reporting and analytics features</li>
                   <li>User management and access controls</li>

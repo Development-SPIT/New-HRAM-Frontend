@@ -2,14 +2,14 @@ import { getBillingOrgId, getSystemUserId } from "@/app/(auth)/store/authStore";
 // src/api/features.ts
 import axios from "axios";
 import { toast } from "sonner";
-import assetclient from "@/services/subscription/assetClient";
+import hrmsClient from "@/services/subscription/hrmsClient";
 import client from "@/services/subscription/billingClient";
 
 // SUBSCRIPTION backend URLs
 // LOCAL BACKEND url
 const HRMS_API_URL = process.env.NEXT_PUBLIC_HRMS_API_URL;
 
-/** HRMS in Billing's list of products. Without it Billing answers for Asset. */
+/** HRMS in Billing's list of products. Without it Billing answers for HRMS. */
 export const HRMS_PRODUCT_ID = 2;
 
 interface VerifyOTPResponse {
@@ -76,7 +76,7 @@ interface OfflinePaymentResponse {
 
 export const fetchOrgSubscriptionDetails = async () => {
   try {
-    // Call the Asset backend proxy: it adds the Billing internal key on the server.
+    // Call the HRMS backend proxy: it adds the Billing internal key on the server.
     const apiUrl = `${HRMS_API_URL}/organizational-profile/billing-asset-org-subscription-details`;
 
     // 🔹 Get org_billing_id from localStorage
@@ -332,7 +332,7 @@ export const fetchOrgLimitations = async () => {
 
 export const fetchRestrictions = async () => {
   try {
-    // Call the Asset backend proxy: it adds the Billing internal key on the server.
+    // Call the HRMS backend proxy: it adds the Billing internal key on the server.
     const apiUrl = `${HRMS_API_URL}/organizational-profile/billing-asset-restrictions`;
 
     // 🔹 Get org_billing_id from localStorage
@@ -397,7 +397,7 @@ export const markNotificationAsRead = async (
   ids: number | number[]
 ): Promise<{ success: boolean; message: string; data?: any }> => {
   try {
-    const response = await assetclient.post(
+    const response = await hrmsClient.post(
       `/organizational-profile/mark-read`,
       { ids }, // ✅ correct
       {
@@ -433,7 +433,7 @@ export const clearAllNotifications = async (): Promise<{
   data?: any;
 }> => {
   try {
-    const response = await assetclient.post(
+    const response = await hrmsClient.post(
       `/organizational-profile/clear-all`,
       {},
       {
